@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.BoardMapper">
+    <insert id="insertBoard" parameterType="com.example.demo.dto.Board">
+        INSERT INTO board (ID, AUTHOR, CONTENT, TITLE, create_date)
+        VALUES (board_seq.NEXTVAL, #{author}, #{content}, #{title}, SYSDATE)
+    </insert>
+
+    <select id="getAllPosts" parameterType="map" resultType="com.example.demo.dto.Board">
+        SELECT
+        ID,
+        AUTHOR,
+        CONTENT,
+        TITLE,
+        create_date
+        FROM board
+        <where>
+            <if test="title != null and title != ''">
+                TITLE LIKE '%'||#{title}||'%'
+            </if>
+        </where>
+        ORDER BY create_date DESC
+    </select>
+
+    <select id="getBoardDetail" parameterType="java.lang.Long" resultType="com.example.demo.dto.Board">
+        SELECT
+            ID,
+            AUTHOR,
+            CONTENT,
+            TITLE,
+            create_date
+        FROM board
+        WHERE id = #{value}
+    </select>
+
+    <delete id="deleteBoard" parameterType="java.lang.Long">
+        DELETE FROM board WHERE id = #{value}
+    </delete>
+
+    <update id="updateBoard" parameterType="com.example.demo.dto.Board">
+        UPDATE board
+        SET
+            TITLE = #{title},
+            CONTENT = #{content}
+        WHERE id = #{id}
+    </update>
+</mapper>

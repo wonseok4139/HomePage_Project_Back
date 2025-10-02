@@ -1,0 +1,63 @@
+// 이 프로젝트에 필요한 '플러그인' 목록입니다.
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.3'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+// 프로젝트의 그룹과 버전 정보입니다.
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+// 자바 언어와 버전 관련 설정입니다.
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+// '구성(configurations)' 관련 설정입니다.
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+// 프로젝트에 필요한 라이브러리를 어디서 다운로드할지 지정하는 저장소(repository)입니다.
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("com.google.code.gson:gson:2.13.2")
+    // 스프링 시큐리티 라이브러리 추가
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // JPA 관련 의존성을 삭제
+    // implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    implementation "org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.4"
+    implementation "com.zaxxer:HikariCP:6.2.1"
+    implementation "com.oracle.database.jdbc:ojdbc11:21.11.0.0"
+    implementation "com.oracle.database.nls:orai18n:21.11.0.0"
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // JWT(JSON Web Token) 라이브러리
+    implementation "io.jsonwebtoken:jjwt-api:0.11.5"
+    runtimeOnly "io.jsonwebtoken:jjwt-impl:0.11.5"
+    runtimeOnly "io.jsonwebtoken:jjwt-gson:0.11.5"
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 테스트 관련 라이브러리
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

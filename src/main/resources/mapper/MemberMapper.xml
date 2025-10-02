@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.MemberMapper">
+
+    <!-- ==================== 회원가입 ==================== -->
+    <insert id="insertMember">
+        INSERT INTO MEMBER (
+            MEMBER_ID,
+            USER_ID,
+            USER_PW,
+            USER_NAME,
+            USER_EMAIL,
+            USER_PHONE,
+            USER_ADDRESS,
+            USER_SUBADDRESS
+        ) VALUES (
+                     SEQ_MEMBER.NEXTVAL,
+                     #{userId},
+                     #{userPw},
+                     #{userName},
+                     #{userEmail},
+                     #{userPhone},
+                     #{userAddress},
+                     #{userSubaddress}
+                 )
+    </insert>
+<!--로그인-->
+    <select id="selectMemberWithPasswordByUserId" resultType="com.example.demo.dto.MemberDTO">
+        SELECT
+            MEMBER_ID AS memberId,
+            USER_ID AS userId,
+            USER_PW AS userPw,
+            USER_NAME AS userName,
+            USER_EMAIL AS userEmail,
+            USER_PHONE AS userPhone,
+            USER_ADDRESS AS userAddress,
+            USER_SUBADDRESS AS userSubaddress,
+            REG_DATE AS regDate,
+            MOD_DATE AS modDate,
+            DEL_YN AS delYn
+        FROM MEMBER
+        WHERE USER_ID = #{userId} AND DEL_YN = 'N'
+    </select>
+
+    <!-- ==================== 회원정보 조회 ==================== -->
+    <select id="getMemberInfo" parameterType="String" resultType="com.example.demo.dto.MemberDTO">
+        SELECT
+            MEMBER_ID,
+            USER_ID,
+            USER_NAME,
+            USER_EMAIL,
+            USER_PHONE,
+            USER_ADDRESS,
+            USER_SUBADDRESS
+        FROM MEMBER
+        WHERE USER_ID = #{userId}
+          AND DEL_YN = 'N'
+    </select>
+
+    <!-- ==================== 회원정보 수정 ==================== -->
+    <update id="updateMember">
+        UPDATE MEMBER
+        SET
+            USER_NAME = #{userName},
+            USER_EMAIL = #{userEmail},
+            USER_PHONE = #{userPhone},
+            USER_ADDRESS = #{userAddress},
+            USER_SUBADDRESS = #{userSubaddress},
+            MOD_DATE = SYSDATE
+        WHERE USER_ID = #{userId}
+          AND DEL_YN = 'N'
+    </update>
+
+    <!-- ==================== 회원삭제(DEL_YN 변경) ==================== -->
+    <update id="deleteMember">
+        UPDATE MEMBER
+        SET
+            DEL_YN = 'Y',
+            MOD_DATE = SYSDATE
+        WHERE USER_ID = #{userId}
+    </update>
+
+    <!-- ==================== Refresh Token 저장 ==================== -->
+    <update id="saveRefreshToken">
+        UPDATE MEMBER
+        SET
+            REFRESH_TOKEN = #{refreshToken}
+        WHERE USER_ID = #{userId}
+    </update>
+
+    <!-- ==================== Refresh Token 조회 ==================== -->
+    <select id="getRefreshToken" resultType="string">
+        SELECT REFRESH_TOKEN
+        FROM MEMBER
+        WHERE USER_ID = #{userId}
+    </select>
+
+</mapper>
